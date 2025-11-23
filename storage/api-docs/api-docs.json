@@ -1,0 +1,240 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Suivi Académique",
+        "description": "Documentation de l'API pour le suivi académique des filières et étudiants",
+        "contact": {
+            "email": "contact@suivi-academique.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Serveur API"
+        }
+    ],
+    "paths": {
+        "/api/filieres": {
+            "get": {
+                "tags": [
+                    "Filières"
+                ],
+                "summary": "Obtenir la liste des filières",
+                "description": "Retourne la liste de toutes les filières",
+                "operationId": "getFilieresList",
+                "responses": {
+                    "200": {
+                        "description": "Opération réussie",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "code_filiere": {
+                                                "type": "string",
+                                                "example": "INFO-001"
+                                            },
+                                            "label_filiere": {
+                                                "type": "string",
+                                                "example": "Informatique"
+                                            },
+                                            "description_filiere": {
+                                                "type": "string",
+                                                "example": "Filière d'informatique et développement"
+                                            },
+                                            "created_at": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                            },
+                                            "updated_at": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Filières"
+                ],
+                "summary": "Créer une nouvelle filière",
+                "description": "Crée une filière et retourne un message de confirmation",
+                "operationId": "storeFiliere",
+                "requestBody": {
+                    "description": "Données de la filière à créer",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "code_filiere",
+                                    "label_filiere",
+                                    "description_filiere"
+                                ],
+                                "properties": {
+                                    "code_filiere": {
+                                        "description": "Code unique de la filière",
+                                        "type": "string",
+                                        "minLength": 5,
+                                        "example": "INFO-001"
+                                    },
+                                    "label_filiere": {
+                                        "description": "Libellé de la filière",
+                                        "type": "string",
+                                        "minLength": 5,
+                                        "example": "Informatique"
+                                    },
+                                    "description_filiere": {
+                                        "description": "Description de la filière",
+                                        "type": "string",
+                                        "example": "Filière spécialisée en développement informatique"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Filière créée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Filière crée avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Les données fournies sont invalides"
+                                        },
+                                        "errors": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur serveur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Erreur lors de la création"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/filieres/{codeFiliere}": {
+            "delete": {
+                "tags": [
+                    "Filières"
+                ],
+                "summary": "Supprimer une filière",
+                "description": "Supprime une filière en utilisant son code",
+                "operationId": "deleteFiliere",
+                "parameters": [
+                    {
+                        "name": "codeFiliere",
+                        "in": "path",
+                        "description": "Code de la filière à supprimer",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "INFO-001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Filière supprimée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Filière supprimée"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Filière non trouvée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Filière non trouvée"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur serveur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Erreur lors de la suppression"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Filières",
+            "description": "Endpoints pour la gestion des filières"
+        }
+    ]
+}
